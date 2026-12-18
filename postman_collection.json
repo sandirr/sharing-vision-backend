@@ -1,0 +1,116 @@
+{
+  "info": {
+    "name": "Article API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Membuat article",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/article/",
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\n  \"title\": \"Belajar Gin dari awal\",\n  \"content\": \"Gin menyediakan router, middleware, dan validasi sejak awal, sehingga kita bisa fokus pada kebutuhan aplikasi. Artikel ini membahas langkah pertama: menyiapkan proyek, membuat endpoint, lalu menyimpan datanya ke MySQL dengan rapi.\",\n  \"category\": \"Golang\",\n  \"status\": \"publish\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Menampilkan semua article",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/article/10/0"
+      }
+    },
+    {
+      "name": "2b. Menampilkan article per status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/article/10/0?status=publish"
+      }
+    },
+    {
+      "name": "3. Menampilkan satu article",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/article/{{id}}"
+      }
+    },
+    {
+      "name": "4. Mengubah article",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/article/{{id}}",
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\n  \"title\": \"Belajar Gin dari awal (revisi)\",\n  \"content\": \"Gin menyediakan router, middleware, dan validasi sejak awal, sehingga kita bisa fokus pada kebutuhan aplikasi. Artikel ini membahas langkah pertama: menyiapkan proyek, membuat endpoint, lalu menyimpan datanya ke MySQL dengan rapi.\",\n  \"category\": \"Golang\",\n  \"status\": \"draft\"\n}"
+        }
+      }
+    },
+    {
+      "name": "5. Menghapus article",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/article/{{id}}"
+      }
+    },
+    {
+      "name": "Contoh validasi gagal",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/article/",
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\n  \"title\": \"Pendek\",\n  \"content\": \"\",\n  \"category\": \"ab\",\n  \"status\": \"published\"\n}"
+        }
+      }
+    }
+  ]
+}

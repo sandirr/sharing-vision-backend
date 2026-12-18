@@ -1,0 +1,19 @@
+name: sharing-vision-article
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: article
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      # Lewat TCP, supaya server sementara saat inisialisasi tidak dianggap siap.
+      test: mysqladmin ping -h 127.0.0.1 -uroot -particle --silent
+      interval: 2s
+      retries: 60
+
+volumes:
+  mysql-data:
