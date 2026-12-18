@@ -67,4 +67,3 @@ Untuk mencobanya di Postman, impor `postman_collection.json`. Isi variabel `id` 
 - **PATCH memerlukan semua kolom**, sama seperti PUT, karena soal meminta keempatnya wajib diisi saat mengubah article.
 - **POST ke `/article/<id>` berarti mengubah**, bukan menghapus. Soal membolehkan POST untuk keduanya, jadi menghapus hanya lewat DELETE.
 - **Draft juga divalidasi penuh**, karena soal tidak membedakan aturannya per status.
-- **Belum ada login**, karena tidak diminta. Jangan dibuka ke publik apa adanya.
